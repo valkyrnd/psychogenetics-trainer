@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Психогенетика | Интерактивный веб-тренажер</title>
-  <meta name="description" content="Интерактивный веб-тренажер по курсу психогенетики: случайные тесты по 5 вопросов, сопоставление 1А 2Б 3В 4Г, открытые ответы, разборы определений, геном и фенотип.">
-  <meta name="keywords" content="психогенетика, геном, фенотип, генотип, кариотип, тесты психогенетика, онлайн тренажер">
-  
-  <!-- Google Fonts -->
+  <title>Психогенетика — тренажер</title>
+  <meta name="description" content="Учебный тренажер и справочник по психогенетике, дизайну исследований и дизайну экспериментальных исследований.">
+
+  <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,56 +20,78 @@
     <!-- Header -->
     <header class="app-header">
       <div class="brand">
-        <span class="brand-icon" id="brand-icon">🧬</span>
+        <div class="brand-mark" id="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.2a2 2 0 0 1-.4 1.2L5.2 16.5A2.5 2.5 0 0 0 7.2 20.5h9.6a2.5 2.5 0 0 0 2-4l-4.4-6.1a2 2 0 0 1-.4-1.2V3"/></svg>
+        </div>
         <div class="brand-info">
           <h1 id="app-heading">Психогенетика</h1>
-          <p class="brand-subtitle" id="brand-subtitle">Интерактивный тренажер тестов и понятий</p>
+          <p class="brand-subtitle" id="brand-subtitle">Тренажер тестов и терминов курса</p>
         </div>
       </div>
-      
+
       <div class="header-controls">
-        <div id="session-stats-chip" class="stats-chip" title="Точность текущей сессии и серия правильных ответов">
-          <span class="stats-chip-acc">🎯 <strong id="stats-acc-val">100%</strong></span>
-          <span class="stats-chip-sep">•</span>
-          <span class="stats-chip-streak">🔥 <strong id="stats-streak-val">0</strong></span>
+        <div id="session-stats-chip" class="stats-chip" title="Точность сессии и текущая серия верных ответов">
+          <span class="stats-dot" aria-hidden="true"></span>
+          <span class="stats-label">Точность</span>
+          <strong id="stats-acc-val" class="tabular">100%</strong>
+          <span class="stats-sep" aria-hidden="true">/</span>
+          <span class="stats-label">Серия</span>
+          <strong id="stats-streak-val" class="tabular">0</strong>
         </div>
-        <button id="sound-toggle-btn" class="header-icon-btn" title="Звуковые эффекты (вкл/выкл)">
-          <span id="sound-icon">🔊</span>
+
+        <button id="sound-toggle-btn" class="header-icon-btn" type="button" title="Звуковые эффекты" aria-label="Переключить звук">
+          <span id="sound-icon" class="icon-slot"></span>
         </button>
-        <button id="theme-toggle-btn" class="header-icon-btn" title="Переключить тему (Светлая / Темная)">
-          <span id="theme-icon">🌙</span>
+        <button id="theme-toggle-btn" class="header-icon-btn" type="button" title="Переключить тему" aria-label="Переключить тему">
+          <span id="theme-icon" class="icon-slot"></span>
         </button>
       </div>
     </header>
 
     <!-- Discipline Switcher -->
-    <div class="discipline-switcher-container">
-      <span class="discipline-switcher-label">Дисциплина:</span>
-      <div class="discipline-segmented-control" role="tablist" aria-label="Выбор дисциплины">
+    <section class="discipline-bar" aria-label="Выбор дисциплины">
+      <div class="discipline-segmented-control" role="tablist" aria-label="Дисциплины">
         <button id="disc-btn-psychogenetics" class="disc-btn active" role="tab" aria-selected="true" data-discipline="psychogenetics" type="button">
-          <span class="disc-icon">🧬</span>
+          <span class="disc-icon icon-slot" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>
+          </span>
           <span class="disc-name">Психогенетика</span>
-          <span class="disc-badge" id="disc-badge-psychogenetics">95 вопр.</span>
+          <span class="disc-count tabular" id="disc-badge-psychogenetics">95</span>
         </button>
+
         <button id="disc-btn-experimental-design" class="disc-btn" role="tab" aria-selected="false" data-discipline="experimental_design" type="button">
-          <span class="disc-icon">📊</span>
+          <span class="disc-icon icon-slot" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </span>
           <span class="disc-name">Дизайн исследования</span>
-          <span class="disc-badge" id="disc-badge-design">200 вопр.</span>
+          <span class="disc-count tabular" id="disc-badge-design">200</span>
+        </button>
+
+        <button id="disc-btn-exp-design" class="disc-btn" role="tab" aria-selected="false" data-discipline="exp_design" type="button">
+          <span class="disc-icon icon-slot" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+          </span>
+          <span class="disc-name">Дизайн экспериментальных исследований</span>
+          <span class="disc-count tabular" id="disc-badge-exp-design">106</span>
         </button>
       </div>
-    </div>
+    </section>
 
     <!-- Navigation Tabs -->
-    <nav class="tabs-nav" aria-label="Вкладки тренажера">
-      <button id="tab-btn-quiz" class="tab-btn active">
-        <span class="tab-icon">🎯</span>
-        <span class="tab-title">Тест-тренажер</span>
-        <span class="tab-count-badge" id="tab-quiz-count">95 вопр.</span>
+    <nav class="tabs-nav" aria-label="Режим работы">
+      <button id="tab-btn-quiz" class="tab-btn active" type="button">
+        <span class="icon-slot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <span class="tab-title">Тренировка</span>
+        <span class="tab-count tabular" id="tab-quiz-count">95</span>
       </button>
-      <button id="tab-btn-glossary" class="tab-btn">
-        <span class="tab-icon">📖</span>
-        <span class="tab-title">Справочник и Термины</span>
-        <span class="tab-count-badge" id="tab-glossary-count">25 тем</span>
+      <button id="tab-btn-glossary" class="tab-btn" type="button">
+        <span class="icon-slot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span class="tab-title">Справочник и термины</span>
+        <span class="tab-count tabular" id="tab-glossary-count">26</span>
       </button>
     </nav>
 
@@ -82,98 +103,99 @@
         <div class="quiz-controls-bar">
           <div class="filters-row">
             <div class="filter-group">
-              <label for="category-filter-select" class="filter-label">📚 Тема:</label>
+              <label for="category-filter-select" class="filter-label">Тема</label>
               <select id="category-filter-select" class="filter-select">
-                <option value="all">Все темы курса (65+ вопросов)</option>
-                <option value="definitions">Определения и термины (Геном, Фенотип...)</option>
-                <option value="history_basics">Введение и история (1865 г., Гальтон...)</option>
-                <option value="molecular">Молекулярные основы (ДНК, РНК, код...)</option>
-                <option value="genetics_laws">Законы Менделя и взаимодействия генов</option>
-                <option value="environment">Среда и генотип-средовые эффекты</option>
-                <option value="regulation_stress">Регуляция генов и стресс</option>
-                <option value="methods">Методы психогенетики (близнецы, GWAS...)</option>
-                <option value="personality_iq">Личность, интеллект, нейрохимия</option>
+                <option value="all">Все темы курса</option>
               </select>
             </div>
 
             <div class="filter-group">
-              <label for="type-filter-select" class="filter-label">🧩 Формат:</label>
+              <label for="type-filter-select" class="filter-label">Формат</label>
               <select id="type-filter-select" class="filter-select">
-                <option value="all">Все форматы (95 вопр.)</option>
-                <option value="matching">🧩 Сопоставление (1А 2Б 3В 4Г)</option>
-                <option value="open">✍️ Открытый ответ (термин)</option>
-                <option value="choice">🔘 Выбор 1 из 4</option>
+                <option value="all">Все форматы</option>
+                <option value="choice">Выбор 1 из 4</option>
+                <option value="matching">Сопоставление (1А 2Б 3В 4Г)</option>
+                <option value="open">Открытый ответ</option>
               </select>
             </div>
 
             <div class="filter-group">
-              <label for="quiz-mode-select" class="filter-label">⏱️ Раунд:</label>
+              <label for="quiz-mode-select" class="filter-label">Раунд</label>
               <select id="quiz-mode-select" class="filter-select">
                 <option value="5">Блиц: 5 вопросов</option>
                 <option value="10">Марафон: 10 вопросов</option>
                 <option value="all">Все вопросы пула</option>
               </select>
             </div>
-          </div>
 
-          <div class="controls-actions-row">
-            <button id="quick-blitz-btn" class="quick-action-btn" title="Сгенерировать случайный раунд заново">
-              <span>🎲</span> Перемешать
-            </button>
-            <div class="stats-pill" id="pool-counter-badge">
-              В пуле: 95 вопр.
+            <div class="controls-actions">
+              <button id="quick-blitz-btn" class="btn-secondary btn-compact" type="button" title="Сгенерировать новый случайный раунд">
+                <span class="icon-slot" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                </span>
+                <span>Перемешать</span>
+              </button>
+              <span class="pool-meta tabular" id="pool-counter-badge">В пуле: 95</span>
             </div>
           </div>
         </div>
 
         <!-- Quiz Card Container -->
         <div id="quiz-card-container" class="quiz-card">
-          <!-- Question header -->
           <div class="quiz-card-header">
             <div class="badge-group">
-              <span id="question-type-badge" class="question-badge type-badge">Формат</span>
-              <span id="question-category-badge" class="question-badge category-badge">Категория</span>
+              <span id="question-type-badge" class="meta-tag type-tag">
+                <span class="tag-dot" aria-hidden="true"></span>
+                <span class="tag-label">Выбор ответа</span>
+              </span>
+              <span id="question-category-badge" class="meta-tag category-tag">Категория</span>
             </div>
             <div class="header-right-meta">
-              <span id="question-counter-display" class="question-counter">Вопрос 1 из 5</span>
+              <span id="question-counter-display" class="question-counter tabular">1 / 5</span>
             </div>
           </div>
 
           <!-- Progress bar -->
-          <div class="progress-container">
+          <div class="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100">
             <div id="quiz-progress-bar" class="progress-bar-fill"></div>
           </div>
 
           <!-- Question Text -->
-          <h2 id="question-title-text" class="question-title">Загрузка вопроса...</h2>
+          <h2 id="question-title-text" class="question-title">Загрузка</h2>
 
-          <!-- Dynamic Question Body (Choice / Open / Matching) -->
+          <!-- Dynamic Question Body -->
           <div id="dynamic-question-body">
-            <div id="options-list-container" class="options-list">
-              <!-- Rendered by JS -->
-            </div>
+            <div id="options-list-container" class="options-list"></div>
           </div>
 
           <!-- Explanation Box -->
           <div id="explanation-box-card" class="explanation-box">
             <div class="explanation-header">
               <div class="explanation-title-row">
-                <span>💡</span> <strong>Пояснение и теория</strong>
+                <span class="icon-slot" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                </span>
+                <span>Разбор и теория</span>
               </div>
-              <button id="find-in-glossary-btn" class="glossary-jump-btn" title="Открыть этот термин в справочнике">
-                <span>📖</span> В справочник
+              <button id="find-in-glossary-btn" class="btn-ghost-sm" type="button" title="Открыть связанный термин в справочнике">
+                <span class="icon-slot" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
+                <span>В справочник</span>
               </button>
             </div>
-            <p id="explanation-text-content" class="explanation-text"></p>
+            <div id="explanation-text-content" class="explanation-text"></div>
           </div>
 
           <!-- Card Footer -->
           <div class="quiz-card-footer">
-            <button id="skip-question-btn" class="btn-secondary" title="Пропустить этот вопрос">
-              <span>Пропустить</span> <kbd class="kbd-hint">[Esc]</kbd>
+            <button id="skip-question-btn" class="btn-secondary" type="button" title="Пропустить вопрос">
+              <span>Пропустить</span>
+              <kbd class="kbd-hint">Esc</kbd>
             </button>
-            <button id="next-question-btn" class="btn-primary" style="display: none;" title="Перейти к следующему вопросу">
-              <span>Следующий вопрос</span> <kbd class="kbd-hint">[Enter ↵]</kbd> <span>→</span>
+            <button id="next-question-btn" class="btn-primary" type="button" style="display: none;">
+              <span>Следующий вопрос</span>
+              <kbd class="kbd-hint">Enter</kbd>
             </button>
           </div>
         </div>
@@ -181,100 +203,89 @@
         <!-- Round Result Screen -->
         <div id="result-screen-container" class="quiz-card result-screen">
           <div class="result-score-gauge">
-            <svg class="score-ring-svg" viewBox="0 0 120 120">
+            <svg class="score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
               <circle class="score-ring-bg" cx="60" cy="60" r="50"></circle>
               <circle id="score-ring-fill" class="score-ring-fill" cx="60" cy="60" r="50"></circle>
             </svg>
             <div class="score-badge-circle">
-              <span id="result-score-num" class="score-number">5</span>
-              <span id="result-score-total" class="score-total">из 5</span>
+              <span id="result-score-num" class="score-number tabular">5</span>
+              <span id="result-score-total" class="score-total tabular">из 5</span>
             </div>
           </div>
-          
-          <h2 id="result-verdict-title" class="result-title">Отличный результат! 🎉</h2>
+
+          <h2 id="result-verdict-title" class="result-title">Раунд завершен</h2>
           <p id="result-verdict-desc" class="result-subtitle">
-            Вы превосходно знаете базовые термины и концепции психогенетики.
+            Итоги проверки знаний по выбранному пулу вопросов.
           </p>
 
-          <div id="result-categories-breakdown" class="result-categories-pills">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="result-categories-breakdown" class="result-categories-pills"></div>
 
           <div class="result-actions">
-            <button id="retry-new-random-btn" class="btn-primary">
-              🎲 Следующие 5 случайных вопросов
+            <button id="retry-new-random-btn" class="btn-primary" type="button">
+              Новый случайный раунд
             </button>
-            <button id="review-mistakes-btn" class="btn-secondary error-review-btn" style="display: none;">
-              🔄 Разобрать ошибки (<span id="mistakes-count-badge">0</span>)
+            <button id="review-mistakes-btn" class="btn-secondary error-review-btn" type="button" style="display: none;">
+              Разобрать ошибки (<span id="mistakes-count-badge" class="tabular">0</span>)
             </button>
-            <button id="reset-session-btn" class="btn-secondary">
+            <button id="reset-session-btn" class="btn-secondary" type="button">
               Сбросить фильтры
             </button>
           </div>
 
-          <!-- Round Question Review -->
           <div id="round-review-list" class="review-section">
             <div class="review-header">
-              <h3><span>📋</span> Подробный разбор ответов раунда:</h3>
-              <span class="review-tip">Нажмите на любой вопрос, чтобы просмотреть подробности</span>
+              <h3>Подробный разбор ответов раунда</h3>
+              <span class="review-tip">Разбор критериев и пояснений по каждому заданию</span>
             </div>
-            <div id="review-items-container">
-              <!-- Rendered by JS -->
-            </div>
+            <div id="review-items-container"></div>
           </div>
         </div>
       </section>
 
       <!-- GLOSSARY VIEW -->
       <section id="glossary-view" class="glossary-screen">
-        <!-- Visual Reference Banner (Ответы на ключевые вопросы) -->
+        <!-- Reference Cheat Sheet -->
         <div class="cheat-sheet-banner">
           <div class="cheat-sheet-header">
-            <h2 class="cheat-sheet-title" id="cheat-sheet-title">
-              <span>🧬</span> Ключевой базис курса: Что к чему относится?
-            </h2>
-            <span class="cheat-sheet-badge">Экспресс-шпаргалка</span>
+            <h2 class="cheat-sheet-title" id="cheat-sheet-title">Базовые опоры курса</h2>
+            <span class="cheat-sheet-meta">Экспресс-справка</span>
           </div>
-          <div class="cheat-sheet-grid" id="cheat-sheet-grid">
-            <!-- Rendered dynamically by JS depending on active discipline -->
-          </div>
+          <div class="cheat-sheet-grid" id="cheat-sheet-grid"></div>
         </div>
 
         <!-- Search Bar & Category Filters -->
         <div class="glossary-search-wrapper">
           <div class="search-box">
-            <span class="search-icon">🔍</span>
-            <input 
-              type="text" 
-              id="glossary-search-input" 
-              class="search-input" 
-              placeholder="Поиск по терминам и определениям..."
+            <span class="search-icon icon-slot" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input
+              type="text"
+              id="glossary-search-input"
+              class="search-input"
+              placeholder="Поиск терминов"
             >
-            <button id="clear-search-btn" class="clear-search-btn" title="Очистить поиск" style="display: none;">✕</button>
+            <button id="clear-search-btn" class="clear-search-btn" type="button" title="Очистить поиск" style="display: none;" aria-label="Очистить поиск">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
           </div>
 
-          <!-- Category filter pills -->
-          <div class="glossary-categories-filter" id="glossary-categories-filter">
-            <!-- Rendered dynamically by JS -->
-          </div>
-          
-          <div id="glossary-matches-counter" class="glossary-counter-text">
-            Найдено терминов: 25
+          <div class="glossary-categories-filter" id="glossary-categories-filter"></div>
+
+          <div id="glossary-matches-counter" class="glossary-counter-text tabular">
+            Найдено терминов: 26
           </div>
         </div>
 
-        <!-- Glossary Grid -->
-        <div id="glossary-grid-container" class="glossary-grid">
-          <!-- Rendered dynamically from questions & key terms -->
-        </div>
+        <div id="glossary-grid-container" class="glossary-grid"></div>
       </section>
     </main>
 
     <!-- Footer -->
     <footer class="app-footer">
-      <p id="footer-course-title">Психогенетика • Интерактивный тренажер тестов и ключевых понятий</p>
+      <p id="footer-course-title">Психогенетика — тренажер тестов и ключевых понятий</p>
       <div class="footer-links">
-        <span class="footer-kbd-note">💡 Горячие клавиши: <kbd>1</kbd>..<kbd>4</kbd> — выбор ответа, <kbd>Enter</kbd> — далее</span>
+        <span class="footer-kbd-note">Клавиши: <kbd>1</kbd>–<kbd>4</kbd> выбор ответа, <kbd>Enter</kbd> далее, <kbd>Esc</kbd> пропуск</span>
       </div>
     </footer>
   </div>
@@ -282,6 +293,7 @@
   <!-- Scripts -->
   <script src="questions.js"></script>
   <script src="questions_design.js"></script>
+  <script src="questions_exp_design.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
