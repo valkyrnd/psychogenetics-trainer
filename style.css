@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   /* Dark Ink / Graphite Neutral Ramp */
   --bg-page: #111318;
   --bg-surface: #17191f;
@@ -50,6 +51,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   /* Light Warm Archival Ramp */
   --bg-page: #f7f6f2;
   --bg-surface: #ffffff;
@@ -403,7 +405,7 @@ textarea:focus:not(:focus-visible) {
 
 .filters-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr) minmax(0, 1.45fr) auto;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1.45fr) auto;
   gap: 12px;
   align-items: end;
 }
@@ -428,7 +430,7 @@ textarea:focus:not(:focus-visible) {
   background-color: var(--bg-raised);
   border: 1px solid var(--border-hairline);
   color: var(--text-primary);
-  padding: 0 28px 0 12px;
+  padding: 0 10px 0 12px;
   border-radius: var(--radius-control);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -437,11 +439,6 @@ textarea:focus:not(:focus-visible) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a8296' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
   transition-property: border-color, background-color;
   transition-duration: var(--dur-fast);
   transition-timing-function: var(--ease);

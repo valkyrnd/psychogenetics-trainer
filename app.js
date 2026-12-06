@@ -351,7 +351,7 @@ const DISCIPLINES = {
       { value: "open_definitions", title: "Открытые вопросы: ключевые понятия (8 тем)" }
     ],
     modes: [
-      { value: "exp_exam", title: "Контрольный: 9 тестов + 2 кейса", default: true },
+      { value: "exp_exam", title: "Билет: 9 тестов + 2 кейса", default: true },
       { value: "open_cases_all", title: "Все 15 открытых кейсов" },
       { value: "5", title: "Блиц: 5 вопросов" },
       { value: "10", title: "Марафон: 10 вопросов" },
