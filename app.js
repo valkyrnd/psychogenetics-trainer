@@ -8,8 +8,6 @@ const ICONS = {
   dna: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>`,
   compass: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
   flask: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>`,
-  volumeOn: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
-  volumeOff: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`,
   moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
   sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
   bulb: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
@@ -75,7 +73,7 @@ const GLOSSARY_PSYCHOGENETICS_DATA = [
   {
     term: "Половые хромосомы",
     badge: "Генетика",
-    desc: "Хромосомы, определяющие биологический пол организма: X и Y хромосомы (XX — женский гомогаметный пол, XY — мужской гетерогаметный пол)."
+    desc: "Хромосомы, определяющие биологический пол организма: X и Y хромомы (XX — женский гомогаметный пол, XY — мужской гетерогаметный пол)."
   },
   {
     term: "Хроматин",
@@ -240,19 +238,19 @@ const DISCIPLINES = {
       },
       {
         term: "Наблюдение",
-        tag: "Методы",
+        tag: "Методология",
         title: "Метод наблюдения",
         desc: "Целенаправленное восприятие без вмешательства: включенное/невключенное, открытое/скрытое, полевое/лабораторное, стандартизированное/свободное."
       },
       {
         term: "Ананьев",
-        tag: "Методы",
+        tag: "Методология",
         title: "Классификация Б.Г. Ананьева",
         desc: "1) Организационные; 2) Эмпирические (обсервационные, эксперимент, психодиагностика, праксиметрические, биографические); 3) Обработки; 4) Интерпретационные."
       },
       {
         term: "Проблема",
-        tag: "Наука",
+        tag: "Методология",
         title: "Программа исследования",
         desc: "<strong>Проблема:</strong> знание о незнании. <strong>Объект:</strong> носитель явления. <strong>Предмет:</strong> изучаемая сторона объекта. <strong>Гипотеза:</strong> проверяемое предположение."
       },
@@ -338,7 +336,7 @@ const DISCIPLINES = {
     ],
     categories: [
       { value: "all", title: "Все темы раздела (106)" },
-      { value: "exp_vs_quasi_corr", title: "Эксперимент, квазиэксперимент и корреляция" },
+      { value: "exp_vs_quasi_corr", title: "Эксперимент, квазиэксперимент, корреляция и причинность" },
       { value: "schemes_and_ideal", title: "Схемы (межгр., интра-, кросс-) и эталоны Готтсданкера" },
       { value: "validity_and_control", title: "Валидность, угрозы Кэмпбелла, взаимодействия и контроль" },
       { value: "pre_and_true_plans", title: "Доэкспериментальные и истинные планы (план Соломона)" },
@@ -357,92 +355,6 @@ const DISCIPLINES = {
       { value: "10", title: "Марафон: 10 вопросов" },
       { value: "all", title: "Все вопросы пула" }
     ]
-  }
-};
-
-// ----------------- ЗВУКОВЫЕ ЭФФЕКТЫ (Web Audio API) -----------------
-const SoundFX = {
-  enabled: localStorage.getItem('psy_sound_enabled') !== 'false',
-  audioCtx: null,
-
-  init() {
-    if (!this.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-      this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-  },
-
-  playCorrect() {
-    if (!this.enabled) return;
-    try {
-      this.init();
-      if (!this.audioCtx) return;
-      if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
-
-      const now = this.audioCtx.currentTime;
-      const osc = this.audioCtx.createOscillator();
-      const gain = this.audioCtx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.08);
-      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.18);
-
-      gain.gain.setValueAtTime(0.01, now);
-      gain.gain.linearRampToValueAtTime(0.1, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-
-      osc.connect(gain);
-      gain.connect(this.audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.32);
-    } catch (e) {}
-  },
-
-  playWrong() {
-    if (!this.enabled) return;
-    try {
-      this.init();
-      if (!this.audioCtx) return;
-      if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
-
-      const now = this.audioCtx.currentTime;
-      const osc = this.audioCtx.createOscillator();
-      const gain = this.audioCtx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(175, now + 0.16);
-
-      gain.gain.setValueAtTime(0.01, now);
-      gain.gain.linearRampToValueAtTime(0.08, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-
-      osc.connect(gain);
-      gain.connect(this.audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
-    } catch (e) {}
-  },
-
-  playClick() {
-    if (!this.enabled) return;
-    try {
-      this.init();
-      if (!this.audioCtx) return;
-      if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
-
-      const now = this.audioCtx.currentTime;
-      const osc = this.audioCtx.createOscillator();
-      const gain = this.audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(480, now);
-      gain.gain.setValueAtTime(0.035, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.connect(gain);
-      gain.connect(this.audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.05);
-    } catch (e) {}
   }
 };
 
@@ -479,8 +391,6 @@ const dom = {
 
   themeToggleBtn: document.getElementById('theme-toggle-btn'),
   themeIcon: document.getElementById('theme-icon'),
-  soundToggleBtn: document.getElementById('sound-toggle-btn'),
-  soundIcon: document.getElementById('sound-icon'),
   statsAccVal: document.getElementById('stats-acc-val'),
   statsStreakVal: document.getElementById('stats-streak-val'),
 
@@ -490,6 +400,11 @@ const dom = {
   tabGlossaryCount: document.getElementById('tab-glossary-count'),
   quizView: document.getElementById('quiz-view'),
   glossaryView: document.getElementById('glossary-view'),
+
+  mobileFiltersToggle: document.getElementById('mobile-filters-toggle'),
+  mobileFiltersSummary: document.getElementById('mobile-filters-summary'),
+  mobileShuffleBtn: document.getElementById('mobile-shuffle-btn'),
+  filtersRowPanel: document.getElementById('filters-row-panel'),
 
   categorySelect: document.getElementById('category-filter-select'),
   typeSelect: document.getElementById('type-filter-select'),
@@ -530,23 +445,20 @@ const dom = {
   clearSearchBtn: document.getElementById('clear-search-btn'),
   glossaryCategoriesFilter: document.getElementById('glossary-categories-filter'),
   glossaryMatchesCounter: document.getElementById('glossary-matches-counter'),
-  glossaryGridContainer: document.getElementById('glossary-grid-container'),
-  confettiCanvas: document.getElementById('confetti-canvas')
+  glossaryGridContainer: document.getElementById('glossary-grid-container')
 };
 
 function init() {
   setupTheme();
-  setupSound();
   setupEventListeners();
   setupKeyboardShortcuts();
 
   const savedDiscipline = localStorage.getItem('trainer_active_discipline') || 'psychogenetics';
-  switchDiscipline(savedDiscipline, false);
+  switchDiscipline(savedDiscipline);
 }
 
 // ----------------- ПЕРЕКЛЮЧЕНИЕ ДИСЦИПЛИН -----------------
-function switchDiscipline(disciplineKey, shouldPlaySound = true) {
-  if (shouldPlaySound) SoundFX.playClick();
+function switchDiscipline(disciplineKey) {
   const disc = DISCIPLINES[disciplineKey] || DISCIPLINES.psychogenetics;
   QuizState.currentDiscipline = disc.id;
   localStorage.setItem('trainer_active_discipline', disc.id);
@@ -638,7 +550,6 @@ function renderCheatSheet(disc) {
       <p>${item.desc}</p>
     `;
     box.addEventListener('click', () => {
-      SoundFX.playClick();
       switchTab('glossary');
       dom.glossarySearchInput.value = item.term;
       handleGlossarySearch(item.term);
@@ -661,7 +572,6 @@ function renderGlossaryCategories(disc) {
     btn.setAttribute('data-cat', badge);
     btn.textContent = (badge === 'all') ? 'Все термины' : badge;
     btn.addEventListener('click', () => {
-      SoundFX.playClick();
       dom.glossaryCategoriesFilter.querySelectorAll('.gloss-cat-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       filterGlossaryByCategory(badge);
@@ -670,14 +580,13 @@ function renderGlossaryCategories(disc) {
   });
 }
 
-// ----------------- ТЕМА И ЗВУК -----------------
+// ----------------- ТЕМА -----------------
 function setupTheme() {
   const savedTheme = localStorage.getItem('psy_quiz_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
 
   dom.themeToggleBtn.addEventListener('click', () => {
-    SoundFX.playClick();
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', newTheme);
@@ -688,21 +597,6 @@ function setupTheme() {
 
 function updateThemeIcon(theme) {
   dom.themeIcon.innerHTML = (theme === 'dark') ? ICONS.moon : ICONS.sun;
-}
-
-function setupSound() {
-  updateSoundIcon();
-  dom.soundToggleBtn.addEventListener('click', () => {
-    SoundFX.enabled = !SoundFX.enabled;
-    localStorage.setItem('psy_sound_enabled', SoundFX.enabled);
-    updateSoundIcon();
-    if (SoundFX.enabled) SoundFX.playClick();
-  });
-}
-
-function updateSoundIcon() {
-  dom.soundIcon.innerHTML = SoundFX.enabled ? ICONS.volumeOn : ICONS.volumeOff;
-  dom.soundToggleBtn.title = SoundFX.enabled ? 'Звук включен' : 'Звук выключен';
 }
 
 function updateSessionStats(isCorrect) {
@@ -724,31 +618,40 @@ function setupEventListeners() {
   if (dom.discBtnPsychogenetics) {
     dom.discBtnPsychogenetics.addEventListener('click', () => {
       if (QuizState.currentDiscipline !== 'psychogenetics') {
-        switchDiscipline('psychogenetics', true);
+        switchDiscipline('psychogenetics');
       }
     });
   }
   if (dom.discBtnExperimentalDesign) {
     dom.discBtnExperimentalDesign.addEventListener('click', () => {
       if (QuizState.currentDiscipline !== 'experimental_design') {
-        switchDiscipline('experimental_design', true);
+        switchDiscipline('experimental_design');
       }
     });
   }
   if (dom.discBtnExpDesign) {
     dom.discBtnExpDesign.addEventListener('click', () => {
       if (QuizState.currentDiscipline !== 'exp_design') {
-        switchDiscipline('exp_design', true);
+        switchDiscipline('exp_design');
       }
     });
   }
 
-  dom.tabBtnQuiz.addEventListener('click', () => { SoundFX.playClick(); switchTab('quiz'); });
-  dom.tabBtnGlossary.addEventListener('click', () => { SoundFX.playClick(); switchTab('glossary'); });
+  dom.tabBtnQuiz.addEventListener('click', () => switchTab('quiz'));
+  dom.tabBtnGlossary.addEventListener('click', () => switchTab('glossary'));
+
+  if (dom.mobileFiltersToggle && dom.filtersRowPanel) {
+    dom.mobileFiltersToggle.addEventListener('click', () => {
+      const isOpen = dom.filtersRowPanel.classList.toggle('is-open');
+      dom.mobileFiltersToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+
+  if (dom.mobileShuffleBtn) {
+    dom.mobileShuffleBtn.addEventListener('click', () => startNewQuizRound());
+  }
 
   const onFilterChange = () => {
-    SoundFX.playClick();
-    // Если активен пресетный режим билета, а пользователь выбрал конкретную тему/формат — переключаем на "10" или "all"
     const isPresetMode = dom.modeSelect && ['exam11', 'exp_exam', 'open_cases_all'].includes(dom.modeSelect.value);
     const hasCustomFilter = (dom.categorySelect.value !== 'all') || (dom.typeSelect && dom.typeSelect.value !== 'all');
     if (isPresetMode && hasCustomFilter) {
@@ -765,7 +668,6 @@ function setupEventListeners() {
   }
 
   dom.modeSelect.addEventListener('change', () => {
-    SoundFX.playClick();
     if (['exam11', 'exp_exam', 'open_cases_all'].includes(dom.modeSelect.value)) {
       if (dom.categorySelect) dom.categorySelect.value = 'all';
       if (dom.typeSelect) dom.typeSelect.value = 'all';
@@ -773,28 +675,12 @@ function setupEventListeners() {
     startNewQuizRound();
   });
 
-  dom.quickBlitzBtn.addEventListener('click', () => {
-    SoundFX.playClick();
-    startNewQuizRound();
-  });
-
-  dom.nextQuestionBtn.addEventListener('click', () => {
-    SoundFX.playClick();
-    onNextQuestion();
-  });
-
-  dom.skipQuestionBtn.addEventListener('click', () => {
-    SoundFX.playClick();
-    onSkipQuestion();
-  });
-
-  dom.retryNewRandomBtn.addEventListener('click', () => {
-    SoundFX.playClick();
-    startNewQuizRound();
-  });
+  dom.quickBlitzBtn.addEventListener('click', () => startNewQuizRound());
+  dom.nextQuestionBtn.addEventListener('click', () => onNextQuestion());
+  dom.skipQuestionBtn.addEventListener('click', () => onSkipQuestion());
+  dom.retryNewRandomBtn.addEventListener('click', () => startNewQuizRound());
 
   dom.resetSessionBtn.addEventListener('click', () => {
-    SoundFX.playClick();
     dom.categorySelect.value = 'all';
     if (dom.typeSelect) dom.typeSelect.value = 'all';
     const disc = DISCIPLINES[QuizState.currentDiscipline];
@@ -805,13 +691,9 @@ function setupEventListeners() {
     startNewQuizRound();
   });
 
-  dom.reviewMistakesBtn.addEventListener('click', () => {
-    SoundFX.playClick();
-    startMistakesReviewRound();
-  });
+  dom.reviewMistakesBtn.addEventListener('click', () => startMistakesReviewRound());
 
   dom.findInGlossaryBtn.addEventListener('click', () => {
-    SoundFX.playClick();
     const q = QuizState.currentRoundQuestions[QuizState.currentIndex];
     switchTab('glossary');
     let searchWord = '';
@@ -857,7 +739,6 @@ function setupKeyboardShortcuts() {
     if (QuizState.isAnswered) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
         e.preventDefault();
-        SoundFX.playClick();
         onNextQuestion();
       }
       return;
@@ -872,7 +753,6 @@ function setupKeyboardShortcuts() {
 
     if (e.key === 'Escape') {
       e.preventDefault();
-      SoundFX.playClick();
       onSkipQuestion();
     }
   });
@@ -906,6 +786,20 @@ function filterPool() {
 
   if (dom.poolCounterBadge) {
     dom.poolCounterBadge.textContent = `В пуле: ${QuizState.filteredPool.length}`;
+  }
+  updateMobileFilterSummary();
+}
+
+function updateMobileFilterSummary() {
+  if (!dom.mobileFiltersSummary) return;
+  const activeCount =
+    (dom.categorySelect && dom.categorySelect.value !== 'all' ? 1 : 0) +
+    (dom.typeSelect && dom.typeSelect.value !== 'all' ? 1 : 0);
+
+  if (activeCount > 0) {
+    dom.mobileFiltersSummary.textContent = `Фильтры (${activeCount}) • ${QuizState.filteredPool.length}`;
+  } else {
+    dom.mobileFiltersSummary.textContent = `Фильтры • ${QuizState.filteredPool.length}`;
   }
 }
 
@@ -1106,9 +1000,7 @@ function selectChoiceOption(selectedDisplayedIdx) {
 
   if (isCorrect) {
     QuizState.score++;
-    SoundFX.playCorrect();
   } else {
-    SoundFX.playWrong();
     if (!QuizState.mistakesPool.some(item => item.id === q.id)) {
       QuizState.mistakesPool.push(q);
     }
@@ -1226,10 +1118,11 @@ function renderOpenQuestion(q) {
   const hintBtn = wrapper.querySelector('#toggle-hint-btn');
   const hintBox = wrapper.querySelector('#hint-display-box');
 
-  setTimeout(() => input.focus(), 60);
+  if (window.innerWidth > 640) {
+    setTimeout(() => input.focus(), 60);
+  }
 
   hintBtn.addEventListener('click', () => {
-    SoundFX.playClick();
     hintBox.style.display = hintBox.style.display === 'none' ? 'inline-block' : 'none';
   });
 
@@ -1283,11 +1176,9 @@ function handleOpenSubmit(input, wrapper, submitBtn) {
 
   if (isCorrect) {
     QuizState.score++;
-    SoundFX.playCorrect();
     input.classList.add('correct');
     feedbackMsg.innerHTML = `<span style="color: var(--positive);">Ключевые элементы ответа распознаны верно.</span>`;
   } else {
-    SoundFX.playWrong();
     input.classList.add('wrong');
     feedbackMsg.innerHTML = `<span style="color: var(--negative);">Сверьте формулировку с эталонным разбором ниже.</span>`;
     if (!QuizState.mistakesPool.some(item => item.id === q.id)) {
@@ -1296,7 +1187,6 @@ function handleOpenSubmit(input, wrapper, submitBtn) {
     if (selfGradeBox && selfGradeBtn) {
       selfGradeBox.style.display = 'flex';
       selfGradeBtn.addEventListener('click', () => {
-        SoundFX.playCorrect();
         QuizState.score++;
         input.classList.remove('wrong');
         input.classList.add('correct');
@@ -1395,7 +1285,6 @@ function renderMatchingQuestion(q) {
   chipButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       if (QuizState.isAnswered) return;
-      SoundFX.playClick();
       const leftId = btn.getAttribute('data-left-id');
       const rightId = btn.getAttribute('data-right-id');
 
@@ -1445,9 +1334,7 @@ function renderMatchingQuestion(q) {
 
     if (allCorrect) {
       QuizState.score++;
-      SoundFX.playCorrect();
     } else {
-      SoundFX.playWrong();
       if (!QuizState.mistakesPool.some(item => item.id === q.id)) {
         QuizState.mistakesPool.push(q);
       }
@@ -1554,7 +1441,6 @@ function finishQuizRound() {
   if (percent === 100) {
     dom.resultVerdictTitle.textContent = 'Максимальный результат (100%)';
     dom.resultVerdictDesc.textContent = 'Все задания раунда выполнены точно и без пропусков.';
-    triggerConfetti();
   } else if (percent >= 80) {
     dom.resultVerdictTitle.textContent = 'Высокий результат';
     dom.resultVerdictDesc.textContent = 'Уверенное владение понятиями, планами и критериями курса.';
@@ -1563,7 +1449,7 @@ function finishQuizRound() {
     dom.resultVerdictDesc.textContent = 'Материал в целом усвоен; проверьте ошибочные задания ниже.';
   } else {
     dom.resultVerdictTitle.textContent = 'Требуется повторение';
-    dom.resultVerdictDesc.textContent = 'Обратитесь к разделу «Справочник и термины» и разберите ошибки.';
+    dom.resultVerdictDesc.textContent = 'Обратитесь к разделу «Справочник» и разберите ошибки.';
   }
 
   renderCategoryBreakdown();
@@ -1593,11 +1479,11 @@ function renderCategoryBreakdown() {
   Object.keys(catStats).forEach(cat => {
     const s = catStats[cat];
     const pct = Math.round((s.correct / s.total) * 100);
-    const pill = document.createElement('span');
-    pill.className = 'cat-breakdown-pill tabular';
+    const row = document.createElement('div');
+    row.className = 'cat-breakdown-row';
     const colorStyle = pct >= 80 ? 'color: var(--positive);' : (pct >= 50 ? 'color: var(--accent-ink);' : 'color: var(--negative);');
-    pill.innerHTML = `<strong>${cat}:</strong> <span style="${colorStyle}">${s.correct}/${s.total} (${pct}%)</span>`;
-    dom.resultCategoriesBreakdown.appendChild(pill);
+    row.innerHTML = `<span class="cat-breakdown-name">${cat}</span><span class="cat-breakdown-val tabular" style="${colorStyle}">${s.correct}/${s.total} (${pct}%)</span>`;
+    dom.resultCategoriesBreakdown.appendChild(row);
   });
 }
 
@@ -1720,58 +1606,6 @@ function shuffleArray(arr) {
     const j = Math.floor(Math.random() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-}
-
-function triggerConfetti() {
-  const canvas = dom.confettiCanvas;
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const pieces = [];
-  const colors = ['#3b82f6', '#4cc38a', '#e5a93c', '#94a3b8'];
-
-  for (let i = 0; i < 64; i++) {
-    pieces.push({
-      x: canvas.width / 2,
-      y: canvas.height / 2,
-      vx: (Math.random() - 0.5) * 14,
-      vy: (Math.random() - 0.7) * 14,
-      size: Math.random() * 6 + 3,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: 1
-    });
-  }
-
-  let animationFrame;
-  function update() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    let alive = false;
-
-    pieces.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.35;
-      p.alpha -= 0.018;
-
-      if (p.alpha > 0) {
-        alive = true;
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-      }
-    });
-
-    if (alive) {
-      animationFrame = requestAnimationFrame(update);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      cancelAnimationFrame(animationFrame);
-    }
-  }
-
-  update();
 }
 
 document.addEventListener('DOMContentLoaded', init);
