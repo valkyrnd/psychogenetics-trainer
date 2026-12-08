@@ -1,11 +1,13 @@
 // Логика работы интерактивного веб-тренажера
 // Дисциплины:
-// 1. «Психогенетика» (95 вопросов)
-// 2. «Дизайн исследования» (200 вопросов)
-// 3. «Дизайн экспериментальных исследований» (106 вопросов: тесты, сопоставления, 15 открытых кейс-задач и 8 открытых вопросов)
+// 1. «Психогенетика» (95 вопросов, семинары 1–5 и базовые понятия)
+// 2. «Психогенетика 2» (120 вопросов: семинары 6–12)
+// 3. «Дизайн исследования» (200 вопросов)
+// 4. «Дизайн экспериментальных исследований» (106 вопросов: тесты, сопоставления, 15 открытых кейс-задач и 8 открытых вопросов)
 
 const ICONS = {
   dna: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>`,
+  brain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>`,
   compass: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
   flask: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>`,
   moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
@@ -214,6 +216,70 @@ const DISCIPLINES = {
     ]
   },
 
+  psychogenetics2: {
+    id: "psychogenetics2",
+    title: "Психогенетика 2",
+    iconSvg: ICONS.brain,
+    subtitle: "Семинары 6–12: психофизиология, гены личности, онтогенез, интеллект и клиника",
+    footerText: "Психогенетика 2 — семинары 6–12 (магистратура)",
+    questions: (typeof QUESTIONS_PSYCH2_DATA !== 'undefined' ? QUESTIONS_PSYCH2_DATA : []),
+    glossary: (typeof GLOSSARY_PSYCH2_DATA !== 'undefined' ? GLOSSARY_PSYCH2_DATA : []),
+    cheatSheetTitle: "Опорный конспект: Семинары 6–12",
+    cheatSheetItems: [
+      {
+        term: "Альфа-ритм",
+        tag: "Психофизиология",
+        title: "Мозг, ФАМ, пол и темперамент (Сем. 6)",
+        desc: "<strong>Альфа-ритм:</strong> h² ~75–85 %. <strong>Ген SRY:</strong> мужская дифференциация. <strong>М. Аннетт:</strong> теория правого сдвига (RS+). <strong>EAS:</strong> эмоциональность, активность, общительность (~40–60 %)."
+      },
+      {
+        term: "COMT",
+        tag: "Личность и гены",
+        title: "Нейрохимия и гены личности (Сем. 7)",
+        desc: "<strong>Big Five:</strong> ~40–50 % гены, ~50 % индивидуальная среда. <strong>Клонингер:</strong> дофамин / серотонин / норадреналин. <strong>Гены:</strong> 5-HTTLPR, MAOA, DRD4, COMT (Val158Met), BDNF, NR3C1."
+      },
+      {
+        term: "Онтопсихогенетика",
+        tag: "Онтопсихогенетика",
+        title: "Возраст и близнецы (Сем. 8)",
+        desc: "<strong>Преемственность:</strong> «старые» гены. <strong>Гетерохронность:</strong> «новые» гены + индивидуальная среда. <strong>Близнецовость:</strong> криптофазия; по Егоровой/Чертковой успеваемость не ниже, чем у синглетонов."
+      },
+      {
+        term: "Эффект Флинна",
+        tag: "Интеллект",
+        title: "Интеллект и одаренность (Сем. 9)",
+        desc: "<strong>Динамика IQ:</strong> ~20 % в детстве -> ~60–80 % у взрослых. <strong>Эффект Флинна:</strong> вековой рост IQ. <strong>Левонтин:</strong> внутригрупповая h² ≠ межгрупповым различиям. <strong>Эмердженез:</strong> гениальность."
+      },
+      {
+        term: "Фенилкетонурия",
+        tag: "Нарушения развития",
+        title: "Нарушения развития и МГК (Сем. 10)",
+        desc: "<strong>РАС:</strong> ~70–90 %; <strong>СДВГ:</strong> ~70–80 %; <strong>Дислексия:</strong> ~50–70 % (DCDC2, KIAA0319). <strong>ФКУ:</strong> коррекция диетой. <strong>МГК:</strong> недирективность и снятие чувства вины."
+      },
+      {
+        term: "Биопсихосоциальная",
+        tag: "Клиника и терапия",
+        title: "Психопатология и терапия (Сем. 11–12)",
+        desc: "<strong>Шизофрения:</strong> ~1 % риск, ~45–50 % МЗ; модель порога. <strong>БАР:</strong> ~65–80 %. <strong>Алкоголизм:</strong> ADH1B/ALDH2. <strong>Сем. 12:</strong> модель Энгела, генограмма (3+ поколения), темперамент в схематерапии."
+      }
+    ],
+    categories: [
+      { value: "all", title: "Все темы курса (120)" },
+      { value: "sem6_psychophys_temp", title: "Сем. 6: Психофизиология, пол/гендер, левшество, темперамент" },
+      { value: "sem7_personality_genes", title: "Сем. 7: Большая пятерка, Клонингер и гены личности" },
+      { value: "sem8_ontogenetics", title: "Сем. 8: Возрастная психогенетика, близнецы, долголетие" },
+      { value: "sem9_intelligence", title: "Сем. 9: Интеллект, фактор g, динамика IQ, одаренность" },
+      { value: "sem10_dev_disorders", title: "Сем. 10: Нарушения развития (РАС, СДВГ, дислексия, ФКУ) и МГК" },
+      { value: "sem11_psychopathology", title: "Сем. 11: Психогенетика психопатологии, зависимостей и агрессии" },
+      { value: "sem12_clinical_counseling", title: "Сем. 12: Клиническая психология, генограмма и схематерапия" }
+    ],
+    modes: [
+      { value: "5", title: "Блиц: 5 вопросов", default: true },
+      { value: "10", title: "Марафон: 10 вопросов" },
+      { value: "all", title: "Все вопросы пула" }
+    ]
+  },
+
   experimental_design: {
     id: "experimental_design",
     title: "Дизайн исследования",
@@ -383,9 +449,11 @@ const dom = {
   brandSubtitle: document.getElementById('brand-subtitle'),
   footerCourseTitle: document.getElementById('footer-course-title'),
   discBtnPsychogenetics: document.getElementById('disc-btn-psychogenetics'),
+  discBtnPsychogenetics2: document.getElementById('disc-btn-psychogenetics2'),
   discBtnExperimentalDesign: document.getElementById('disc-btn-experimental-design'),
   discBtnExpDesign: document.getElementById('disc-btn-exp-design'),
   discBadgePsychogenetics: document.getElementById('disc-badge-psychogenetics'),
+  discBadgePsychogenetics2: document.getElementById('disc-badge-psychogenetics2'),
   discBadgeDesign: document.getElementById('disc-badge-design'),
   discBadgeExpDesign: document.getElementById('disc-badge-exp-design'),
 
@@ -465,6 +533,7 @@ function switchDiscipline(disciplineKey) {
 
   const btnMap = [
     { el: dom.discBtnPsychogenetics, key: 'psychogenetics' },
+    { el: dom.discBtnPsychogenetics2, key: 'psychogenetics2' },
     { el: dom.discBtnExperimentalDesign, key: 'experimental_design' },
     { el: dom.discBtnExpDesign, key: 'exp_design' }
   ];
@@ -484,6 +553,7 @@ function switchDiscipline(disciplineKey) {
   if (dom.tabQuizCount) dom.tabQuizCount.textContent = String(disc.questions.length);
   if (dom.tabGlossaryCount) dom.tabGlossaryCount.textContent = String(disc.glossary.length);
   if (dom.discBadgePsychogenetics) dom.discBadgePsychogenetics.textContent = String(DISCIPLINES.psychogenetics.questions.length);
+  if (dom.discBadgePsychogenetics2) dom.discBadgePsychogenetics2.textContent = String(DISCIPLINES.psychogenetics2.questions.length);
   if (dom.discBadgeDesign) dom.discBadgeDesign.textContent = String(DISCIPLINES.experimental_design.questions.length);
   if (dom.discBadgeExpDesign) dom.discBadgeExpDesign.textContent = String(DISCIPLINES.exp_design.questions.length);
   if (dom.typeSelect) {
@@ -619,6 +689,13 @@ function setupEventListeners() {
     dom.discBtnPsychogenetics.addEventListener('click', () => {
       if (QuizState.currentDiscipline !== 'psychogenetics') {
         switchDiscipline('psychogenetics');
+      }
+    });
+  }
+  if (dom.discBtnPsychogenetics2) {
+    dom.discBtnPsychogenetics2.addEventListener('click', () => {
+      if (QuizState.currentDiscipline !== 'psychogenetics2') {
+        switchDiscipline('psychogenetics2');
       }
     });
   }
